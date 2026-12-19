@@ -28,6 +28,10 @@ jobs:
 
       - name: Extract project
         run: unzip YadavarMan_Android_Source.zip -d .
+              - name: Fix Kotlin JVM target
+        run: |
+          FILE=$(find . -path "*/app/build.gradle" -print -quit)
+          echo "tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = '1.8' } }" >> "$FILE"
 
       - name: Add missing dependency
         run: |
