@@ -26,14 +26,14 @@ jobs:
           sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-            - name: Extract project
+      - name: Extract project
         run: unzip YadavarMan_Android_Source.zip -d .
 
       - name: Fix Kotlin JVM target
         run: |
           FILE=$(find . -path "*/app/build.gradle" -print -quit)
           echo "tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach { kotlinOptions { jvmTarget = '1.8' } }" >> "$FILE"
-        
+
       - name: Add missing dependency
         run: |
           printf "\ndependencies {\n    implementation 'androidx.core:core-ktx:1.15.0'\n}\n" >> YadavarMan/app/build.gradle
