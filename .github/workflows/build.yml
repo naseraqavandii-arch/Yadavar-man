@@ -1,37 +1,39 @@
 
-name: Build Yadavarnaser APK
+name: یادآور ناصر
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'build.yml'
+      - '.github/workflows/build.yml'
       - 'YadavarMan_Android_Source.zip'
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Android SDK packages
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
+          $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
         run: unzip YadavarMan_Android_Source.zip -d .
 
-      - name: Set up Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -44,3 +46,4 @@ jobs:
         with:
           name: YadavarMan-APK
           path: YadavarMan/app/build/outputs/apk/debug/app-debug.apk
+
